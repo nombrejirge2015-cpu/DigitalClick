@@ -1,0 +1,215 @@
+---
+import { negocio } from "../data/config.js";
+
+const {
+  title = negocio.nombre,
+  description = negocio.descripcion,
+  ogImage = negocio.ogImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={negocio.siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={negocio.siteUrl + ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={negocio.siteUrl + ogImage} />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title} | Transcripciones Online Bolivia</title>
+
+    <style is:global>
+      /* ─── CSS Variables ─── */
+      :root {
+        --c-bg: #f5f3ee;
+        --c-surface: #ffffff;
+        --c-ink: #1a1a2e;
+        --c-ink-soft: #4a4a6a;
+        --c-primary: #0d3b66;
+        --c-accent: #00b4d8;
+        --c-accent-warm: #f77f00;
+        --c-muted: #e8e4da;
+        --c-border: #d4cfc5;
+
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+
+        --shadow-sm: 0 2px 8px rgba(13, 59, 102, 0.08);
+        --shadow-md: 0 8px 32px rgba(13, 59, 102, 0.12);
+        --shadow-lg: 0 20px 60px rgba(13, 59, 102, 0.18);
+
+        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ─── Reset & Base ─── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--c-bg);
+        color: var(--c-ink);
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* ─── Utilidades globales ─── */
+      .container {
+        width: min(1200px, 100% - 3rem);
+        margin-inline: auto;
+      }
+
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+        margin-bottom: 1rem;
+      }
+
+      .section-tag::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--c-accent);
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        color: var(--c-primary);
+        line-height: 1.15;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--c-accent-warm);
+        color: #fff;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.75rem;
+        border-radius: 50px;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 4px 20px rgba(247, 127, 0, 0.35);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(247, 127, 0, 0.45);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        color: var(--c-primary);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.75rem;
+        border-radius: 50px;
+        border: 2px solid var(--c-primary);
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: var(--c-primary);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* ─── Scroll reveal animation ─── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Script global de animaciones scroll -->
+    <script>
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      );
+      revealElements.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

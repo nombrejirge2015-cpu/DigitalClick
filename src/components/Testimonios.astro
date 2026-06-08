@@ -1,0 +1,216 @@
+---
+import { testimonios } from "../data/config.js";
+---
+
+<section class="testimonios" id="testimonios" aria-labelledby="testimonios-title">
+  <div class="container">
+    <div class="testimonios__header reveal">
+      <p class="section-tag">Testimonios</p>
+      <h2 class="section-title" id="testimonios-title">
+        Lo que dicen<br />nuestros clientes
+      </h2>
+    </div>
+
+    <div class="testimonios__grid">
+      {testimonios.map((t, i) => (
+        <article
+          class="testimonios__card reveal"
+          style={`animation-delay: ${i * 0.15}s`}
+          aria-label={`Testimonio de ${t.nombre}`}
+        >
+          <!-- Estrellas -->
+          <div class="testimonios__estrellas" aria-label={`${t.estrellas} estrellas`}>
+            {Array.from({ length: t.estrellas }).map(() => (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--c-accent-warm)" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Texto -->
+          <blockquote class="testimonios__texto">
+            "{t.texto}"
+          </blockquote>
+
+          <!-- Persona -->
+          <footer class="testimonios__persona">
+            <div class="testimonios__inicial" aria-hidden="true">
+              {t.inicial}
+            </div>
+            <div>
+              <strong class="testimonios__nombre">{t.nombre}</strong>
+              <span class="testimonios__cargo">{t.cargo}</span>
+            </div>
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    <!-- Trust indicators -->
+    <div class="testimonios__trust reveal">
+      <div class="testimonios__trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        100% confidencial
+      </div>
+      <div class="testimonios__trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Revisión humana garantizada
+      </div>
+      <div class="testimonios__trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Puntualidad en la entrega
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonios {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, #eaf6fa 0%, var(--c-bg) 100%);
+  }
+
+  .testimonios__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .testimonios__header .section-tag {
+    justify-content: center;
+  }
+
+  .testimonios__header .section-tag::before {
+    display: none;
+  }
+
+  /* Grid */
+  .testimonios__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Card */
+  .testimonios__card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonios__card::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.5rem;
+    right: 1.25rem;
+    font-size: 6rem;
+    font-family: Georgia, serif;
+    color: var(--c-accent);
+    opacity: 0.1;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonios__card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    border-color: var(--c-accent);
+  }
+
+  /* Stars */
+  .testimonios__estrellas {
+    display: flex;
+    gap: 2px;
+  }
+
+  /* Quote */
+  .testimonios__texto {
+    font-size: 0.97rem;
+    color: var(--c-ink);
+    line-height: 1.7;
+    font-style: italic;
+    flex: 1;
+  }
+
+  /* Person */
+  .testimonios__persona {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .testimonios__inicial {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .testimonios__nombre {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--c-primary);
+  }
+
+  .testimonios__cargo {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--c-ink-soft);
+    margin-top: 0.1rem;
+  }
+
+  /* Trust bar */
+  .testimonios__trust {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .testimonios__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--c-ink);
+    font-family: var(--font-display);
+  }
+
+  @media (max-width: 600px) {
+    .testimonios__trust {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

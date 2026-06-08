@@ -1,0 +1,466 @@
+---
+import { negocio } from "../data/config.js";
+
+const whatsappUrl = `https://wa.me/${negocio.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(negocio.whatsappMensaje)}`;
+---
+
+<section class="contacto" id="contacto" aria-labelledby="contacto-title">
+  <div class="container contacto__inner">
+
+    <!-- Info lateral -->
+    <div class="contacto__info reveal">
+      <p class="section-tag">Contacto</p>
+      <h2 class="section-title" id="contacto-title">
+        ¿Listo para tu<br />transcripción?
+      </h2>
+      <p class="contacto__intro">
+        Escríbenos por WhatsApp o completa el formulario y te respondemos
+        en menos de 30 minutos en horario laboral.
+      </p>
+
+      <div class="contacto__datos">
+        <!-- WhatsApp -->
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="contacto__dato contacto__dato--wa">
+          <div class="contacto__dato-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="contacto__dato-label">WhatsApp (respuesta inmediata)</span>
+            <strong class="contacto__dato-value">{negocio.whatsapp}</strong>
+          </div>
+        </a>
+
+        <!-- Email -->
+        <a href={`mailto:${negocio.email}`} class="contacto__dato">
+          <div class="contacto__dato-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <span class="contacto__dato-label">Email</span>
+            <strong class="contacto__dato-value">{negocio.email}</strong>
+          </div>
+        </a>
+
+        <!-- Dirección -->
+        <div class="contacto__dato">
+          <div class="contacto__dato-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <span class="contacto__dato-label">Dirección</span>
+            <strong class="contacto__dato-value">{negocio.direccion}</strong>
+          </div>
+        </div>
+
+        <!-- Horario -->
+        <div class="contacto__dato">
+          <div class="contacto__dato-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <span class="contacto__dato-label">Horario de atención</span>
+            <strong class="contacto__dato-value">{negocio.horario}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Redes sociales -->
+      <div class="contacto__redes">
+        <p class="contacto__redes-title">Síguenos en redes</p>
+        <div class="contacto__redes-links">
+          {negocio.facebook && (
+            <a href={negocio.facebook} target="_blank" rel="noopener noreferrer" class="contacto__red" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+          )}
+          {negocio.instagram && (
+            <a href={negocio.instagram} target="_blank" rel="noopener noreferrer" class="contacto__red" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="contacto__form-wrap reveal">
+      <form class="contacto__form" id="contactoForm" novalidate aria-label="Formulario de contacto">
+        <h3 class="contacto__form-title">Envíanos un mensaje</h3>
+
+        <div class="contacto__field">
+          <label for="nombre" class="contacto__label">Nombre completo *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="contacto__input"
+            placeholder="Tu nombre"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="contacto__field">
+          <label for="email" class="contacto__label">Email *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="contacto__input"
+            placeholder="tu@email.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="contacto__field">
+          <label for="telefono" class="contacto__label">WhatsApp / Teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            class="contacto__input"
+            placeholder="+591 XXXXXXXX"
+            autocomplete="tel"
+          />
+        </div>
+
+        <div class="contacto__field">
+          <label for="servicio" class="contacto__label">Servicio requerido</label>
+          <select id="servicio" name="servicio" class="contacto__input contacto__select">
+            <option value="">Selecciona un servicio...</option>
+            <option value="basica">Transcripción Básica</option>
+            <option value="estandar">Transcripción Estándar</option>
+            <option value="urgente">Transcripción Urgente</option>
+            <option value="consulta">Solo quiero información</option>
+          </select>
+        </div>
+
+        <div class="contacto__field">
+          <label for="mensaje" class="contacto__label">Mensaje *</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            class="contacto__input contacto__textarea"
+            placeholder="Cuéntanos sobre tu audio: duración aproximada, idioma, y cualquier detalle importante..."
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary contacto__submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Enviar mensaje
+        </button>
+
+        <p class="contacto__form-note">
+          * También puedes escribirnos directo por WhatsApp para una respuesta más rápida.
+        </p>
+
+        <!-- Success message (hidden) -->
+        <div class="contacto__success" id="formSuccess" aria-live="polite" hidden>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          ¡Mensaje enviado! Te contactaremos pronto.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    padding: 7rem 0;
+    background: var(--c-primary);
+    color: #fff;
+  }
+
+  .contacto__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  /* Info */
+  .contacto__info .section-tag {
+    color: var(--c-accent);
+  }
+
+  .contacto__info .section-title {
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+
+  .contacto__intro {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  /* Datos */
+  .contacto__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contacto__dato {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    color: #fff;
+  }
+
+  .contacto__dato:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(4px);
+  }
+
+  .contacto__dato--wa {
+    background: rgba(37, 211, 102, 0.15);
+    border-color: rgba(37, 211, 102, 0.3);
+  }
+
+  .contacto__dato--wa:hover {
+    background: rgba(37, 211, 102, 0.25);
+  }
+
+  .contacto__dato-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--c-accent);
+  }
+
+  .contacto__dato--wa .contacto__dato-icon {
+    color: #25d366;
+  }
+
+  .contacto__dato-label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.2rem;
+  }
+
+  .contacto__dato-value {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Redes */
+  .contacto__redes {
+    margin-top: 2rem;
+  }
+
+  .contacto__redes-title {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .contacto__redes-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .contacto__red {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: var(--transition);
+  }
+
+  .contacto__red:hover {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+    transform: translateY(-3px);
+  }
+
+  /* Form */
+  .contacto__form-wrap {
+    background: var(--c-surface);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contacto__form-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--c-primary);
+    margin-bottom: 1.75rem;
+  }
+
+  .contacto__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contacto__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .contacto__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--c-ink);
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .contacto__input {
+    background: var(--c-bg);
+    border: 1.5px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--c-ink);
+    transition: var(--transition);
+    width: 100%;
+    outline: none;
+    appearance: none;
+  }
+
+  .contacto__input:focus {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.15);
+  }
+
+  .contacto__input::placeholder {
+    color: var(--c-ink-soft);
+    opacity: 0.6;
+  }
+
+  .contacto__select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234a4a6a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+  }
+
+  .contacto__textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .contacto__submit {
+    width: 100%;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .contacto__form-note {
+    font-size: 0.78rem;
+    color: var(--c-ink-soft);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Success */
+  .contacto__success {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e8f8f5;
+    color: #0d7a5f;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #b2dfdb;
+  }
+
+  @media (max-width: 900px) {
+    .contacto__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+</style>
+
+<script>
+  // Form submission — redirige a WhatsApp con el mensaje
+  const form = document.getElementById("contactoForm") as HTMLFormElement | null;
+  const successMsg = document.getElementById("formSuccess");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nombre = (document.getElementById("nombre") as HTMLInputElement)?.value;
+    const email = (document.getElementById("email") as HTMLInputElement)?.value;
+    const telefono = (document.getElementById("telefono") as HTMLInputElement)?.value;
+    const servicio = (document.getElementById("servicio") as HTMLSelectElement)?.value;
+    const mensaje = (document.getElementById("mensaje") as HTMLTextAreaElement)?.value;
+
+    const texto =
+      `Hola Digital Click, soy ${nombre}.\n` +
+      `Email: ${email}\n` +
+      (telefono ? `Teléfono: ${telefono}\n` : "") +
+      (servicio ? `Servicio: ${servicio}\n` : "") +
+      `Mensaje: ${mensaje}`;
+
+    // Abre WhatsApp con el mensaje pre-llenado
+    const waNum = "591XXXXXXXXX"; // ← Cambia por tu número real
+    const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(texto)}`;
+    window.open(waUrl, "_blank");
+
+    // Muestra mensaje de éxito
+    if (successMsg) {
+      successMsg.hidden = false;
+      form.reset();
+    }
+  });
+</script>

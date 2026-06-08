@@ -1,0 +1,357 @@
+---
+import { negocio } from "../data/config.js";
+
+const whatsappUrl = `https://wa.me/${negocio.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(negocio.whatsappMensaje)}`;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" aria-label="Pie de página">
+  <div class="container footer__inner">
+
+    <!-- Logo + descripción -->
+    <div class="footer__brand">
+      <a href="/" class="footer__logo" aria-label="Digital Click - Volver al inicio">
+        <span class="footer__logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="var(--c-accent)"/>
+            <path d="M7 10h14M7 14h10M7 18h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="21" cy="18" r="3" fill="var(--c-accent-warm)" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+        </span>
+        Digital<strong>Click</strong>
+      </a>
+      <p class="footer__desc">{negocio.slogan}</p>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="footer__wa" aria-label="WhatsApp Digital Click">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        {negocio.whatsapp}
+      </a>
+    </div>
+
+    <!-- Links rápidos -->
+    <nav class="footer__nav" aria-label="Links rápidos">
+      <p class="footer__nav-title">Navegación</p>
+      <ul class="footer__nav-list">
+        <li><a href="#inicio" class="footer__link">Inicio</a></li>
+        <li><a href="#quienes-somos" class="footer__link">Quiénes somos</a></li>
+        <li><a href="#servicios" class="footer__link">Servicios</a></li>
+        <li><a href="#galeria" class="footer__link">Galería</a></li>
+        <li><a href="#testimonios" class="footer__link">Testimonios</a></li>
+        <li><a href="#contacto" class="footer__link">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- Servicios -->
+    <nav class="footer__nav" aria-label="Servicios">
+      <p class="footer__nav-title">Servicios</p>
+      <ul class="footer__nav-list">
+        <li><a href="#servicios" class="footer__link">Transcripción Básica</a></li>
+        <li><a href="#servicios" class="footer__link">Transcripción Estándar</a></li>
+        <li><a href="#servicios" class="footer__link">Transcripción Urgente</a></li>
+        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="footer__link">Cotización personalizada</a></li>
+      </ul>
+    </nav>
+
+    <!-- Contacto rápido -->
+    <div class="footer__contact">
+      <p class="footer__nav-title">Contacto directo</p>
+      <address class="footer__address">
+        <p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          {negocio.direccion}
+        </p>
+        <p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href={`mailto:${negocio.email}`} class="footer__link">{negocio.email}</a>
+        </p>
+        <p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          {negocio.horario}
+        </p>
+      </address>
+
+      <!-- Redes -->
+      <div class="footer__redes">
+        {negocio.facebook && (
+          <a href={negocio.facebook} target="_blank" rel="noopener noreferrer" class="footer__red" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+        )}
+        {negocio.instagram && (
+          <a href={negocio.instagram} target="_blank" rel="noopener noreferrer" class="footer__red" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p class="footer__copy">
+        &copy; {year} <strong>Digital Click</strong>. Todos los derechos reservados.
+      </p>
+      <p class="footer__legal">
+        <a href="/privacidad" class="footer__link-legal">Política de privacidad</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terminos" class="footer__link-legal">Términos de uso</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="wa-float"
+  aria-label="Chatear por WhatsApp"
+  title="WhatsApp"
+>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-float__pulse" aria-hidden="true"></span>
+</a>
+
+<style>
+  .footer {
+    background: #0a2340;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    padding: 5rem 0 3rem;
+  }
+
+  /* Brand */
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .footer__logo strong {
+    font-weight: 800;
+    color: var(--c-accent);
+  }
+
+  .footer__desc {
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #25d366;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: var(--transition);
+  }
+
+  .footer__wa:hover {
+    color: #fff;
+  }
+
+  /* Nav */
+  .footer__nav-title {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer__link {
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+    font-size: 0.88rem;
+  }
+
+  .footer__link:hover {
+    color: var(--c-accent);
+    padding-left: 4px;
+  }
+
+  /* Address */
+  .footer__address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer__address p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  .footer__address svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--c-accent);
+  }
+
+  .footer__redes {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .footer__red {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+  }
+
+  .footer__red:hover {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* Bottom bar */
+  .footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem 0;
+  }
+
+  .footer__bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer__copy {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .footer__copy strong {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .footer__link-legal {
+    color: rgba(255, 255, 255, 0.45);
+    transition: var(--transition);
+  }
+
+  .footer__link-legal:hover {
+    color: var(--c-accent);
+  }
+
+  /* WhatsApp flotante */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 900;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    transition: var(--transition);
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.55);
+  }
+
+  .wa-float__pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #25d366;
+    animation: waPulse 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes waPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 1000px) {
+    .footer__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 3rem 0 2rem;
+    }
+
+    .footer__bottom-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import { beneficios } from "../data/config.js";
+---
+
+<section class="quienes" id="quienes-somos" aria-labelledby="quienes-title">
+  <div class="container quienes__inner">
+
+    <!-- Text side -->
+    <div class="quienes__content reveal">
+      <p class="section-tag">Quiénes somos</p>
+      <h2 class="section-title" id="quienes-title">
+        El ciber que <em>entiende</em><br />
+        lo que necesitas
+      </h2>
+      <p class="quienes__text">
+        Somos <strong>Digital Click</strong>, un ciber internet en La Paz, Bolivia,
+        especializado en transcripciones online. Combinamos tecnología y revisión humana
+        para entregarte textos de alta calidad, en el menor tiempo posible.
+      </p>
+      <p class="quienes__text">
+        Trabajamos con estudiantes, periodistas, abogados, empresas y cualquier persona
+        que necesite convertir audio o video en documento escrito. Rápido, preciso y confidencial.
+      </p>
+      <div class="quienes__stats">
+        <div class="quienes__stat">
+          <strong>+500</strong>
+          <span>Transcripciones realizadas</span>
+        </div>
+        <div class="quienes__stat">
+          <strong>98%</strong>
+          <span>Precisión promedio</span>
+        </div>
+        <div class="quienes__stat">
+          <strong>6h</strong>
+          <span>Entrega mínima</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits cards -->
+    <div class="quienes__benefits">
+      {beneficios.map((b, i) => (
+        <div class="quienes__card reveal" style={`animation-delay: ${i * 0.15}s`}>
+          <div class="quienes__card-icon" aria-hidden="true">{b.icono}</div>
+          <div>
+            <h3 class="quienes__card-title">{b.titulo}</h3>
+            <p class="quienes__card-text">{b.texto}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .quienes {
+    padding: 7rem 0;
+    background: var(--c-bg);
+  }
+
+  .quienes__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* Content */
+  .quienes__content em {
+    font-style: italic;
+    color: var(--c-accent);
+  }
+
+  .quienes__text {
+    color: var(--c-ink-soft);
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    line-height: 1.75;
+  }
+
+  .quienes__text strong {
+    color: var(--c-primary);
+    font-weight: 600;
+  }
+
+  .quienes__stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .quienes__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .quienes__stat strong {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--c-accent);
+    line-height: 1;
+  }
+
+  .quienes__stat span {
+    font-size: 0.82rem;
+    color: var(--c-ink-soft);
+    font-weight: 500;
+  }
+
+  /* Benefit cards */
+  .quienes__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .quienes__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    transition: var(--transition);
+  }
+
+  .quienes__card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(6px);
+    border-color: var(--c-accent);
+  }
+
+  .quienes__card-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: var(--c-muted);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quienes__card-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--c-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .quienes__card-text {
+    font-size: 0.9rem;
+    color: var(--c-ink-soft);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .quienes__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .quienes__stats {
+      justify-content: space-around;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .quienes__stats {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+</style>
